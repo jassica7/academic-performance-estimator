@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="Academic Performance Estimator - Predict student performance and get personalized feedback"/>
+    <title>Academic Performance Estimator</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="background-emojis"></div>
+    <div class="container">
+        <h1>Academic Performance Estimator</h1>
+
+        {% if error %}
+            <div class="alert-error">{{ error }}</div>
+        {% endif %}
+
+        <!-- ✅ Form Card -->
+        <div class="form-box">
+            <form method="POST" action="/" id="predictForm">
+                <label>Study Hours (per day):</label>
+                <input type="number" name="study_hours" min="0" step="0.1" placeholder="Enter daily self-study hours" value="{{ user_input.study_hours }}" required />
+
+                <label>Attendance Percentage:</label>
+                <input type="number" name="attendance_percent" min="0" max="100" step="1" placeholder="Enter attendance percentage" value="{{ user_input.attendance_percent }}" required />
+
+                <label>Grasping Power:</label>
+                <select name="grasping_power" required>
+                    <option disabled {% if not user_input.grasping_power %}selected{% endif %}>Select student's grasping ability</option>
+                    <option value="slow" {% if user_input.grasping_power == 'slow' %}selected{% endif %}>slow</option>
+                    <option value="moderate" {% if user_input.grasping_power == 'moderate' %}selected{% endif %}>moderate</option>
+                    <option value="strong" {% if user_input.grasping_power == 'strong' %}selected{% endif %}>strong</option>
+                </select>
+
+                <label>Motivation Level:</label>
+                <select name="motivation_level" required>
+                    <option disabled {% if not user_input.motivation_level %}selected{% endif %}>Select level of student motivation</option>
+                    <option value="low" {% if user_input.motivation_level == 'low' %}selected{% endif %}>low</option>
+                    <option value="medium" {% if user_input.motivation_level == 'medium' %}selected{% endif %}>medium</option>
+                    <option value="high" {% if user_input.motivation_level == 'high' %}selected{% endif %}>high</option>
+                </select>
+
+                <label>Sleep Hours (per day):</label>
+                <input type="number" name="sleep_hours" min="0" step="1" placeholder="Enter average daily sleep hours" value="{{ user_input.sleep_hours }}" required />
+
+                <label>Screen Time (unproductive):</label>
+                <input type="number" name="screen_time" min="0" step="0.1" placeholder="Enter daily unproductive screen time" value="{{ user_input.screen_time }}" required />
+
+                <label>Extra Curricular Load:</label>
+                <select name="extra_curricular_load" required>
+                    <option disabled {% if not user_input.extra_curricular_load %}selected{% endif %}>Select if involved in extra-curriculars</option>
+                    <option value="yes" {% if user_input.extra_curricular_load == 'yes' %}selected{% endif %}>yes</option>
+                    <option value="no" {% if user_input.extra_curricular_load == 'no' %}selected{% endif %}>no</option>
+                </select>
+
+                <label>Internet Access:</label>
+                <select name="internet_access" required>
+                    <option disabled {% if not user_input.internet_access %}selected{% endif %}>Select if student has internet access for study</option>
+                    <option value="yes" {% if user_input.internet_access == 'yes' %}selected{% endif %}>yes</option>
+                    <option value="no" {% if user_input.internet_access == 'no' %}selected{% endif %}>no</option>
+                </select>
+
+                <button type="submit">Predict Performance</button>
+            </form>
+        </div>
+
+        <!-- ✅ Result Card -->
+        {% if prediction %}
+        <div class="result-box">
+            <h2>Predicted Score: {{ prediction }}</h2>
+            <pre>{{ feedback }}</pre>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

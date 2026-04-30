@@ -1,0 +1,90 @@
+/* Body styling with new emoji PNG and darker background */
+body {
+    background: #dbeeff url("/static/emoji.jpg") repeat;
+    background-size: 200px; /* prevent zoom/stretch */
+    font-family: 'Segoe UI', sans-serif;
+    padding: 30px;
+}
+
+/* Main container */
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 25px;
+    background-color: white;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+}
+
+/* Headings */
+h1 {
+    text-align: center;
+    color: #2a5d9f;
+    margin-bottom: 20px;
+}
+
+/* Input styling */
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/* Button styling */
+button {
+    width: 100%;
+    background-color: #0056b3;
+    color: white;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #003f7f;
+}
+
+/* Alert feedback */
+.alert {
+    margin-bottom: 20px;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.alert-success {
+    background-color: #e6ffed;
+    color: #2e7d32;
+}
+
+.alert-danger {
+    background-color: #ffe6e6;
+    color: #b71c1c;
+}
+
+/* Form and result boxes */
+.form-box,
+.result-box {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 3px 8px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+}
+
+/* Feedback text formatting */
+.feedback-text {
+    white-space: pre-wrap;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Background emoji wrapper */
+.background-emojis {
+    display: none; /* Not needed anymore if using body background directly */
+}
